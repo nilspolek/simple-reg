@@ -9,12 +9,12 @@ import (
 )
 
 var (
-	port      string
+	port      int
 	isVerbose bool
 )
 
 func main() {
-	flag.StringVar(&port, "port", "5000", "port to listen on")
+	flag.IntVar(&port, "port", 5000, "port to listen on")
 	flag.BoolVar(&isVerbose, "verbose", false, "verbose logging")
 	flag.Parse()
 
@@ -31,7 +31,7 @@ func main() {
 	simpleserver.
 		New().
 		WithLogRequest().
-		WithPort(5000).
+		WithPort(port).
 		WithLogger(logger).
 		ListenAndServe()
 }
